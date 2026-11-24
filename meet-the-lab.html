@@ -4,36 +4,47 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kissel Lab</title>
-    <link rel="stylesheet" href="/css/styles.css"> 
+    <link href="./output.css" rel="stylesheet">
 </head>
 <body>
     <header>
-        Kissel Lab
-    </header>
-
-    <div class = "box-buttons">    
-        <div class = "buttons">
-            <button class = "btn" onclick="window.location.href='./index.html'">
-                Home
-            </button>
-
-            <button disabled class = "active"   >
-                Meet the Lab
-            </button>
-
-            <button class = "btn" onclick="window.location.href='./alumni.html'">
-                Alumni
-            </button>
-
-            <button class = "btn" onclick="window.location.href='./purpose.html'">
-                Our Purpose
-            </button>
-
-            <button class = "btn" onclick="window.location.href='./contact.html'">
-                Contact Us
-            </button>
+        
+        <div class="flex items-center">
+            <img 
+                src="/images/k-lab.png" 
+                alt="Kissel Lab Logo" 
+                class="max-w-64 max-h-64 mr-auto object-cover"
+            />
+            <h1 class="text-left md:text-cent">
+                Kissel Lab
+            </h1>
+            <img 
+                src="/images/lewis.png" 
+                alt="Kissel Lab Logo" 
+                class="max-w-64 max-h-64 ml-auto object-cover" 
+            />    
+            
         </div>
-    </div>
+
+    </header>
+    
+    <ul class="flex"> 
+        <li class="flex-1 m-2">
+            <a class="text-center block border border-violet-800 rounded-2xl  hover:border-black-200 text-violet-800 hover:bg-violet-200 py-2 px-4" href="./index.html">Home</a>
+        </li>
+        <li class="flex-1 m-2">
+            <a class="text-center block border border-violet-800 rounded-2xl  hover:border-violet-200 text-violet-800 hover:bg-violet-200 py-2 px-4" href="./publication.html">Publication</a>
+        </li>
+        <li class="flex-1 m-2">
+            <a class="text-center block border rounded-2xl py-2 px-4 bg-violet-800 text-white select-none">Meet the Lab</a>
+        </li>
+        <li class="flex-1 m-2">
+            <a class="text-center block border border-violet-800 rounded-2xl  hover:border-violet-200 text-violet-800 hover:bg-violet-200 py-2 px-4" href="./purpose.html">Our Purpose</a>
+        </li>
+        <li class="flex-1 m-2 ">
+            <a class="text-center block border border-violet-800 rounded-2xl  hover:border-violet-200 text-violet-800 hover:bg-violet-200 py-2 px-4" href="./contact.html">Contact</a>
+        </li>
+    </ul>    
     <h1>meet the lab</h1>
 </body>
 </html>
