@@ -1,41 +1,51 @@
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kissel Lab</title>
-    <link rel="stylesheet" href="/css/styles.css"> 
+    <link href="./output.css" rel="stylesheet">
 </head>
-<body>
-    <header>
-        Kissel Lab
-    </header>
 
-    <div class = "box-buttons">    
-        <div class = "buttons">
-            <button class = "btn" onclick="window.location.href='./index.html'">
-                Home
-            </button>
-
-            <button class = "btn" onclick="window.location.href='./meet-the-lab.html'">
-                Meet the Lab
-            </button>
-
-            <button disabled class = "active"  >
-                Alumni
-            </button>
-
-            <button class = "btn" onclick="window.location.href='./purpose.html'">
-                Our Purpose
-            </button>
-
-            <button class = "btn" onclick="window.location.href='./contact.html'">
-                Contact Us
-            </button>
+<body class = "dark:bg-gray-800">
+    <header class=" bg-violet-200 dark:bg-purple-950/70">
+        <div class="flex items-center gap-3">
+            <img 
+                src="/images/k-lab.png" 
+                alt="Kissel Lab Logo" 
+                class="max-w-32 max-h-32 object-cover"
+            />
+            <span class="text-6xl font-bold dark:text-white">
+                Kissel Lab
+            </span>    
+            <img
+                src="/images/lewis.png" 
+                alt="Lewis Logo" 
+                class="max-w-32 max-h-30 object-cover pr-3 ml-auto"
+            />
         </div>
-    </div>
-
-
-
-    <h1>alumni</h1>
+        <nav>
+            <ul class="flex flex-wrap font-medium text-center border-b border-violet-800 dark:border-purple-500"> 
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./index.html">Home</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./publication.html">Publication</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./meet-the-lab.html">Meet The Lab</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 bg-violet-800 dark:bg-purple-500 text-gray-100 select-none">Alumni</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./purpose.html">Our Purpose</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./contact.html">Contact</a>
+                </li>
+            </ul>            
+        </nav>
+    </header>
 </body>
 </html>

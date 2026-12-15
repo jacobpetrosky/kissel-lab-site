@@ -1,33 +1,87 @@
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kissel Lab</title>
-    <link rel="stylesheet" href="/css/styles.css"> 
+    <link href="./output.css" rel="stylesheet">
 </head>
-<body>
 
-        <div class = "buttons">
-            <button>
-                <a href = "./index.html">Home</a>
-            </button>
+<body class = "dark:bg-gray-800">
+    <header class=" bg-violet-200 dark:bg-purple-950/70">
+        <div class="flex items-center gap-3">
+            <img 
+                src="/images/k-lab.png" 
+                alt="Kissel Lab Logo" 
+                class="max-w-32 max-h-32 object-cover"
+            />
+            <span class="text-6xl font-bold dark:text-white">
+                Kissel Lab
+            </span>    
+            <img
+                src="/images/lewis.png" 
+                alt="Lewis Logo" 
+                class="max-w-32 max-h-30 object-cover pr-3 ml-auto"
+            />
+        </div>
+        <nav>
+            <ul class="flex flex-wrap font-medium text-center border-b border-violet-800 dark:border-purple-500"> 
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./index.html">Home</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./publication.html">Publication</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./meet-the-lab.html">Meet The Lab</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./alumni.html">Alumni</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./purpose.html">Our Purpose</a>
+                </li>
+                <li class="">
+                    <a class="inline-block rounded-t-xl p-4 bg-violet-800 dark:bg-purple-500 text-gray-100 select-none">Contact</a>
+                </li>
+            </ul>            
+        </nav>
+    </header>
 
-            <button>
-                <a href = "./meet-the-lab.html" :active>Meet the Lab</a>
-            </button>
-
-            <button>
-                <a href = "./alumni.html">Alumni</a>
-            </button>
-
-            <button>
-                <a href = "./purpose.html">Our Purpose</a>
-            </button>
-
-            <button>
-                <a href = "./contact.html">Contact Us</a>
-            </button>
+        <!-- Mobile Menu (Hidden by Default) -->
+    <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./index.html">Home</a>    
+        <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./publication.html">Publication</a>
+        <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./meet-the-lab.html">Meet The Lab</a>
+        <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./alumni.html">Alumni</a>
+        <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href="./purpose.html">Our Purpose</a>
+        <a class="inline-block rounded-t-xl p-4 bg-violet-800 dark:bg-purple-500 text-gray-100 select-none">Contact</a>
     </div>
+
+    <button id="menu-btn" class="md:hidden">
+    <!-- Hamburger Icon -->
+    <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+    
+    <!-- Close Icon (Hidden by Default) -->
+    <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+    </button>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            hamburgerIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+    </script>
     <main>
         <h1>contact</h1>
 
