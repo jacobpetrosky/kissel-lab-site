@@ -1,4 +1,5 @@
 ---
+const base = import.meta.env.BASE_URL;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const pages = [
   { label: 'Home', href: '/' },
@@ -11,7 +12,7 @@ const pages = [
 ---
 <header class="relative bg-violet-200 dark:bg-purple-950/70 border-b border-violet-800 dark:border-purple-500">
         <div class="gap-5 flex items-center justify-center">
-            <a class="flex text-center gap-3" href="/">
+            <a class="flex text-center gap-3" href={`${base}`+"/"}>
                 <img 
                     src="./src/assets/k-lab.png" 
                     alt="Kissel Lab Logo" 
@@ -29,7 +30,7 @@ const pages = [
                         return (
                             <li>
                                 <a
-                                    href={href}
+                                    href={`${base}`+href}
                                     aria-current={isActive ? "page" : undefined}
                                     class:list={[
                                     "px-4 py-2 rounded-md font-medium",
