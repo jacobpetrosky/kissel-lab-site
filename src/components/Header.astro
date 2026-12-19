@@ -1,24 +1,17 @@
 ---
-const base = import.meta.env.BASE_URL;
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 const pages = [
   { label: 'Home', href: '/' },
   { label: 'Publications', href: '/publications' },
-  { label: 'Meet The Lab', href: '/blog' },
+  { label: 'Meet The Lab', href: '/meet-the-lab' },
   { label: 'Alumni', href: '/alumni' },
   { label: 'Our Purpose', href: '/purpose' },  
   { label: 'Contact', href: '/contact' },
 ];
-try {
-            if (localStorage.theme === "dark" ||
-                (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-                document.documentElement.classList.add("dark");
-            }
-        } catch (e) {}
 ---
 <header class="relative bg-violet-200 dark:bg-purple-950/70 border-b border-violet-800 dark:border-purple-500">
         <div class="gap-10 flex items-center justify-center">
-            <div class="flex text-center gap-3">
+            <a class="flex text-center gap-3" href="/">
                 <img 
                     src="./images/k-lab.png" 
                     alt="Kissel Lab Logo" 
@@ -27,15 +20,30 @@ try {
                 <span class="text-2xl md:text-6xl font-bold dark:text-white">
                     Kissel Lab
                 </span>
-            </div>
+            </a>
         
         <nav class="md:relative"> 
             <ul class="hidden md:flex flex-wrap font-medium items-center"> 
-                {pages.map((item) => (
-                <li>
-                    <a class="inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500" href={item.href}>{item.label} </a>
-                </li>
-                ))}
+                    {pages.map(({ label, href }) => {
+                        const isActive = currentPath === href;
+                        return (
+                            <li>
+                                <a
+                                    href={href}
+                                    aria-current={isActive ? "page" : undefined}
+                                    class:list={[
+                                    "px-4 py-2 rounded-md font-medium",
+                                    isActive
+                                        ? "inline-block rounded-xl p-4 bg-violet-800 dark:bg-purple-500 text-gray-100 pointer-events-none"
+                                        : "inline-block rounded-t-xl p-4 hover:underline text-violet-800 dark:text-purple-500",
+                                    ]}
+                                >
+                                    {label}
+                                </a>
+                            </li>
+                        );
+                    })}
+
                 <li>
                     <button id="theme-btn" aria-label="Toggle dark mode"
                             class="ml-2 mr-4 p-2 rounded-lg text-violet-800 hover:bg-violet-300 dark:text-purple-300 dark:hover:bg-purple-900">
@@ -53,35 +61,57 @@ try {
                 </li>
             </ul>
 
-            <button id="menu-btn" class="block md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+            <button id="menu-btn" class="block md:hidden p-2 rounded-lg text-black hover:bg-gray-100">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>                
             </button>
             
 
-            <ul id="mobile-menu" class="md:hidden overflow-hidden absolute right-0 top-full rounded-xl max-h-0 opacity-0 transition-all duration-300 ease-in-out  border bg-violet-200 border-violet-800">
-                    {pages.map((item) => (
-                    <li>
-                        <a class="block p-4 hover:underline text-violet-800 dark:text-purple-500 bg-violet-100" href={item.href}>{item.label} </a>
-                    </li>
-                    ))}
+            <ul id="mobile-menu" class="md:hidden overflow-hidden absolute top-full rounded-xl max-h-0 opacity-0 transition-all duration-300 ease-in-out border bg-violet-200 border-violet-800">
+                    {pages.map(({ label, href }) => {
+                        const isActive = currentPath === href;
+                        return (
+                            <li>
+                                <a
+                                    href={href}
+                                    aria-current={isActive ? "page" : undefined}
+                                    class:list={[
+                                    "px-4 py-2 rounded-md font-medium",
+                                    isActive
+                                        ? "block  p-4 bg-violet-800 dark:bg-purple-500 text-gray-100 select-none"
+                                        : "block p-4 hover:underline text-violet-800 dark:text-purple-500 bg-violet-100",
+                                    ]}
+                                >
+                                    {label}
+                                </a>
+                            </li>
+                        );
+                    })}
+                    
+
             </ul>
         </nav>
-            <script>
-                const btn = document.getElementById("menu-btn");
-                const menu = document.getElementById("mobile-menu");
+        <script>
+            const btn = document.getElementById("menu-btn");
+            const menu = document.getElementById("mobile-menu");
 
-                if (btn && menu) {
-                    btn.addEventListener("click", () => {
-                        const isOpen = menu.classList.toggle("max-h-96");
-                        menu.classList.toggle("max-h-0", !isOpen);
-                        menu.classList.toggle("opacity-100", isOpen);
-                        menu.classList.toggle("opacity-0", !isOpen);
-                        menu.classList.toggle("pb-4", isOpen);
-                        btn.setAttribute("aria-expanded", String(isOpen));
-                    });
-                }
-            </script>         
+            if (btn && menu) {
+                btn.addEventListener("click", () => {
+                    const isOpen = menu.classList.toggle("max-h-96");
+                    menu.classList.toggle("max-h-0", !isOpen);
+                    menu.classList.toggle("opacity-100", isOpen);
+                    menu.classList.toggle("opacity-0", !isOpen);
+                    menu.classList.toggle("pb-4", isOpen);
+                    btn.setAttribute("aria-expanded", String(isOpen));
+                });
+            }
+
+            const themeBtn = document.getElementById("theme-btn");
+            themeBtn?.addEventListener("click", () => {
+                const isDark = document.documentElement.classList.toggle("dark");
+                localStorage.theme = isDark ? "dark" : "light";
+            });
+        </script>    
     </div> 
 </header> 

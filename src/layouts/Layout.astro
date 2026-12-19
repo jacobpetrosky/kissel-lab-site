@@ -12,13 +12,13 @@ import Header from "../components/Header.astro";
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Kissel Lab</title>
-		<script>
-			try {
-				if (localStorage.theme === "dark" ||
-					(!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-					document.documentElement.classList.add("dark");
-				}
-			} catch (e) {}
+		<script is:inline>
+			if (
+				localStorage.theme === "dark" ||
+				(!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
+			) {
+				document.documentElement.classList.add("dark");
+			}
 		</script>
 	</head>
 	<body>
