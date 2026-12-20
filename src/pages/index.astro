@@ -6,9 +6,9 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <Layout>
-  <main class="flex items-center justify-center mt-4">
-    <div class="flex">
-      <div class="border">
+  <div class="rounded-3xl bg-violet-100 h-screen">
+    <div class="flex flex-col md:flex-row">
+      <div class="w-full md:w-1/2 border">
         <section id="Welcome">
           <h1 class="underline decoration-wavy text-2xl ml-2">Welcome</h1>
           <p class="flex">
@@ -24,16 +24,16 @@ const base = import.meta.env.BASE_URL;
             Organic-Inorganic Compounds.
           </p>
         </section>
-        <section id="QNA" class="bg-violet-200">
+        <section id="QNA" class="bg-violet-200 border">
           <h1 class="underline decoration-wavy text-2xl">QNA</h1>
           <ul>
             <li>Question: What are MoFs?</li>
           </ul>
         </section>
       </div>
-      <aside class="justify-end flex-col border">
+      <aside class="w-full md:w-1/2 border">
         <h1 class="underline text-xl sm:text-2xl 2xl:text-3xl">News</h1>
       </aside>
     </div>
-  </main>
+  </div>
 </Layout>

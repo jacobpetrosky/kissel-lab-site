@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import { Image } from "astro:assets";
+import background from "../assets/background.svg";
 import Header from "../components/Header.astro";
 const base = import.meta.env.BASE_URL;
 interface Props {
@@ -32,9 +34,14 @@ const { title = "Kissel Lab Site" } = Astro.props;
   </head>
 
   <body class="dark:bg-black">
+    <Image
+      src={background}
+      alt=""
+      class="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+    />
     <Header />
-    <div class="mx-auto max-w-4xl">
+    <main class="p-4 mx-auto max-w-6xl">
       <slot />
-    </div>
+    </main>
   </body>
 </html>
